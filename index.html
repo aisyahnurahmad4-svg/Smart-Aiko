@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI BelajarKuy – Teman Belajar Cerdas Remaja</title>
+<style>
+/* === 🌌 GAYA FUTURISTIK AI === */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #0d1b2a, #000);
+  color: #d1f7ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+header {
+  text-align: center;
+  margin-top: 40px;
+  color: #00f7a3;
+  text-shadow: 0 0 10px #00f7a3;
+}
+
+h1 {
+  font-size: 2.2em;
+  margin-bottom: 0.3em;
+}
+
+.container {
+  width: 90%;
+  max-width: 600px;
+  background: rgba(0, 50, 80, 0.2);
+  border: 1px solid #00f7a3;
+  box-shadow: 0 0 20px rgba(0, 255, 170, 0.3);
+  border-radius: 20px;
+  padding: 20px;
+  margin-top: 30px;
+  backdrop-filter: blur(10px);
+}
+
+.chat-box {
+  height: 350px;
+  overflow-y: auto;
+  background: rgba(0, 20, 40, 0.5);
+  padding: 15px;
+  border-radius: 15px;
+  border: 1px solid #00f7a3;
+}
+
+.message {
+  margin: 10px 0;
+  line-height: 1.4;
+}
+
+.user {
+  text-align: right;
+  color: #00f7a3;
+}
+
+.aiko {
+  text-align: left;
+  color: #d1f7ff;
+}
+
+input {
+  width: 70%;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.1);
+  color: #d1f7ff;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 20px;
+  margin-left: 8px;
+  background: #00f7a3;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #00ffaa;
+  transform: scale(1.05);
+}
+
+.quick-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+}
+
+.quick-buttons button {
+  font-size: 0.85em;
+  background: rgba(0,255,170,0.15);
+  color: #00f7a3;
+  border: 1px solid #00f7a3;
+}
+footer {
+  margin-top: 40px;
+  padding: 20px;
+  text-align: center;
+  font-size: 0.8em;
+  color: #8ee6ff;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🤖 Aiko – Teman Belajar AI</h1>
+  <p>Hai! Aku Aiko, siap bantu kamu belajar dengan semangat futuristik 💡</p>
+</header>
+
+<div class="container">
+  <div class="chat-box" id="chatBox">
+    <div class="message aiko">Halo! Aku Aiko 👋. Tanya aja apa pun tentang pelajaran, atau klik tombol di bawah untuk inspirasi!</div>
+  </div>
+  <div style="margin-top:15px;">
+    <input type="text" id="userInput" placeholder="Ketik pertanyaanmu di sini...">
+    <button onclick="sendMessage()">Kirim</button>
+  </div>
+
+  <div class="quick-buttons">
+    <button onclick="quickMotivasi()">💪 Motivasi</button>
+    <button onclick="quickTips()">📚 Tips Belajar</button>
+    <button onclick="quickBreak()">🧘 Istirahat Yuk</button>
+  </div>
+</div>
+
+<footer>
+  <p>🌐 AI BelajarKuy © 2025 | Dirancang untuk membantu remaja belajar dengan semangat dan teknologi AI</p>
+</footer>
+
+<script>
+// === 🤖 LOGIKA CHATBOT AIKO ===
+const chatBox = document.getElementById("chatBox");
+const input = document.getElementById("userInput");
+
+function appendMessage(sender, text) {
+  const msg = document.createElement("div");
+  msg.classList.add("message", sender);
+  msg.innerText = text;
+  chatBox.appendChild(msg);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function sendMessage() {
+  const text = input.value.trim();
+  if (!text) return;
+  appendMessage("user", text);
+  input.value = "";
+
+  setTimeout(() => {
+    const reply = getAikoReply(text);
+    appendMessage("aiko", reply);
+  }, 600);
+}
+
+function getAikoReply(text) {
+  const t = text.toLowerCase();
+  if (t.includes("halo") || t.includes("hai")) {
+    return "Hai juga! Aku Aiko ✨ Siap bantu kamu belajar hari ini!";
+  } else if (t.includes("fotosintesis")) {
+    return "Fotosintesis adalah proses tumbuhan membuat makanannya sendiri menggunakan cahaya matahari 🌞.";
+  } else if (t.includes("rumus segitiga")) {
+    return "Rumus luas segitiga = ½ × alas × tinggi 🧮.";
+  } else if (t.includes("motivasi")) {
+    return "Kamu luar biasa! Jangan berhenti hanya karena lelah. Istirahat sebentar boleh, menyerah jangan 💪.";
+  } else if (t.includes("tips")) {
+    return "Coba belajar 25 menit, istirahat 5 menit. Namanya teknik Pomodoro! Bikin otakmu tetap fokus 🔥.";
+  } else if (t.includes("terima kasih")) {
+    return "Sama-sama 💚 Aku senang bisa bantu kamu!";
+  } else {
+    const random = [
+      "Hmm... menarik! Bisa jelaskan sedikit lebih detail?",
+      "Wah, pertanyaan bagus! Coba ulangi dengan lebih spesifik ya 😉",
+      "Aku belum punya jawabannya, tapi aku bisa bantu cari kalau kamu mau!",
+      "Menarik! Menurutmu gimana? Aku pengin dengar pendapatmu juga 💬"
+    ];
+    return random[Math.floor(Math.random() * random.length)];
+  }
+}
+
+// Tombol cepat
+function quickMotivasi() {
+  const motivasi = [
+    "Jangan bandingkan dirimu dengan orang lain, tapi bandingkan dengan dirimu yang kemarin 💪",
+    "Langkah kecil hari ini tetap lebih baik daripada diam ✨",
+    "Belajar bukan untuk sempurna, tapi untuk berkembang 🌱"
+  ];
+  appendMessage("aiko", motivasi[Math.floor(Math.random() * motivasi.length)]);
+}
+
+function quickTips() {
+  const tips = [
+    "Gunakan warna stabilo saat mencatat agar mudah mengingat 🌈",
+    "Buat ringkasan setelah belajar, itu membantu otakmu memahami lebih dalam 🧠",
+    "Belajar 25 menit, istirahat 5 menit — biar gak bosan! (Teknik Pomodoro) ⏰"
+  ];
+  appendMessage("aiko", tips[Math.floor(Math.random() * tips.length)]);
+}
+
+function quickBreak() {
+  const breaks = [
+    "Ambil napas dalam-dalam… rileks dulu yuk 😌",
+    "Minum air putih dan regangkan badan sebentar 💧",
+    "Tutup mata 1 menit, bayangkan hal yang bikin kamu bahagia 🌸"
+  ];
+  appendMessage("aiko", breaks[Math.floor(Math.random() * breaks.length)]);
+}
+</script>
+
+<!-- === 📘 README ===
+# AI BelajarKuy – Teman Belajar Cerdas Remaja
+
+## 🧠 Deskripsi
+Website ini dirancang untuk membantu *remaja dengan kesulitan belajar* agar tetap semangat melalui pendekatan interaktif berbasis AI sederhana bernama *Aiko*.
+
+## 🌈 Fitur Utama
+- Chatbot "Aiko" yang bisa menjawab pertanyaan pelajaran dasar.
+- Tombol cepat untuk motivasi, tips belajar, dan istirahat.
+- Tampilan futuristik dan cerah agar menarik untuk remaja.
+- Responsif dan bisa dibuka dari HP.
+
+## 💡 Manfaat
+- Membantu remaja belajar mandiri dengan cara menyenangkan.
+- Memberikan dorongan semangat dan dukungan mental.
+- Menjadikan teknologi AI sebagai teman belajar positif.
+
+## 🚀 Cara Menggunakan
+1. Buka website.
+2. Ketik pertanyaan seputar pelajaran atau klik tombol motivasi/tips.
+3. Aiko akan menjawab dan memberikan dukungan belajar.
+4. Gunakan kapan pun saat kamu butuh semangat atau ingin belajar dengan cara seru.
+
+## 💬 Tentang Aiko
+Aiko adalah AI ramah yang dirancang sebagai teman belajar futuristik.
+Tujuannya: membuat belajar terasa ringan, bermakna, dan menyenangkan 💚
+-->
+
+</body>
+</html>
